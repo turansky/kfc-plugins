@@ -16,6 +16,7 @@ val copySources = tasks.register<Copy>("copySources") {
         include("GradleExtensions.kt")
         include("GradleProperties.kt")
         include("GradleProperty.kt")
+        include("KotlinPlugin.kt")
         include("MavenPom.kt")
         include("PluginPublishPlugin.kt")
         include("ProjectVersion.kt")

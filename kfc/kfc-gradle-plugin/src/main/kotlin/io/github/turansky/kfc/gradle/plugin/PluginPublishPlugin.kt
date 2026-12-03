@@ -4,6 +4,7 @@ import io.github.turansky.kfc.gradle.plugin.GradleProperty.VERSION
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.plugins.JavaPlugin.COMPILE_ONLY_CONFIGURATION_NAME
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.publish.maven.plugins.MavenPublishPlugin
@@ -33,6 +34,13 @@ class PluginPublishPlugin : Plugin<Project> {
                 languageVersion = KOTLIN_2_2
                 allWarningsAsErrors = true
             }
+        }
+
+        plugins.withId(KotlinPlugin.JVM) {
+            dependencies.add(
+                COMPILE_ONLY_CONFIGURATION_NAME,
+                "org.jetbrains.kotlin:kotlin-stdlib",
+            )
         }
 
         tasks.named<Jar>("jar") {
