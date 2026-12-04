@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 kotlin-wrappers = "2026.11.5"
 
 gradle-plugin-publish = "2.2.1"
