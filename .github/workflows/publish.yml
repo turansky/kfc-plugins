@@ -27,8 +27,8 @@ jobs:
           GRADLE_PUBLISH_SECRET: ${{ secrets.GRADLE_PUBLISH_SECRET }}
       - run: |
           sed -i -E "s/(id\(\"io\.github\.turansky\.kfc\.[a-z-]+\"\) version )\"[0-9.]+\"/\1\"$VERSION\"/" README.md
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
           git commit -am "KFC \`$VERSION\`"
           git tag "v$VERSION"
           git push origin HEAD "v$VERSION"
