@@ -28,7 +28,6 @@ abstract class KotlinVitePrepareTask :
     private val workingDirectory: Provider<Directory> =
         npmProject.dir
 
-    @get:InputDirectory
     private val viteConfigDirectory: DirectoryProperty =
         objectFactory.directoryProperty()
             .convention(projectDir.dir("vite"))
@@ -37,8 +36,6 @@ abstract class KotlinVitePrepareTask :
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val defaultConfigFile: RegularFileProperty
 
-    @get:InputFile
-    @get:PathSensitive(PathSensitivity.RELATIVE)
     private val configFile: Provider<RegularFile> =
         objectFactory.fileProperty()
             .convention(viteConfigDirectory.file(Vite.CONFIG_FILE))
