@@ -29,6 +29,7 @@ jobs:
           sed -i -E "s/(id\(\"io\.github\.turansky\.kfc\.[a-z-]+\"\) version )\"[0-9.]+\"/\1\"$VERSION\"/" README.md
           git config user.name "${{ github.actor }}"
           git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
-          git commit -am "KFC \`$VERSION\`"
+          git add README.md kfc/gradle.properties
+          git commit -m "KFC \`$VERSION\`"
           git tag "v$VERSION"
           git push origin HEAD "v$VERSION"
