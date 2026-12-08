@@ -5,7 +5,7 @@ import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.tasks.Kotlin2JsCompile
 
 // WA for https://youtrack.jetbrains.com/issue/KT-92360
-internal class CoreRuntimePatchPlugin : Plugin<Project> {
+internal class WebpackDevelopmentPatchPlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
         tasks.configureEach<Kotlin2JsCompile> {
             if (name != "compileTestDevelopmentExecutableKotlinJs")

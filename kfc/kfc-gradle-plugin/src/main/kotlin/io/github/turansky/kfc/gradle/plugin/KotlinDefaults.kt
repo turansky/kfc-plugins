@@ -20,7 +20,7 @@ internal fun Project.applyKotlinDefaults() {
 
     plugins.apply(SourceMapsPlugin::class)
     if (perFile) {
-        plugins.apply(CoreRuntimePatchPlugin::class)
+        plugins.apply(WebpackDevelopmentPatchPlugin::class)
     }
 
     configureStrictMode()
