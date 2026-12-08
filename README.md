@@ -66,7 +66,7 @@ kfc.platform=web
 ### Defaults
 
 * Kotlin/JS
-    * Target `es2015`
+    * Target `es2020`
     * Granularity
         * `per-file`
             * Default
@@ -75,7 +75,7 @@ kfc.platform=web
             * Set `kfc.per.file=false` to activate
             * Recommended for isolated single file applications
 * Kotlin/WasmJS
-    * Target `es2015`
+    * Target `es2020`
 
 #### Configuration
 
