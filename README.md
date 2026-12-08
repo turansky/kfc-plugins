@@ -40,7 +40,7 @@ plugins {
 
 ```kotlin
 plugins {
-    id("io.github.turansky.kfc.application") version "19.21.0"
+    id("io.github.turansky.kfc.application") version "19.20.0"
 }
 ```
 
@@ -74,8 +74,6 @@ kfc.platform=web
         * `whole-program`
             * Set `kfc.per.file=false` to activate
             * Recommended for isolated single file applications
-* Kotlin/WasmJS
-    * Target `es2020`
 
 #### Configuration
 
