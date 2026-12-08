@@ -14,10 +14,14 @@ private val STRICT_MODE = BooleanProperty("kfc.strict.mode", true)
 internal fun Project.applyKotlinDefaults() {
     ext(DOM_API_INCLUDED, false)
 
-    val granularity = if (property(PER_FILE)) "per-file" else "whole-program"
+    val perFile = property(PER_FILE)
+    val granularity = if (perFile) "per-file" else "whole-program"
     ext(OUTPUT_GRANULARITY, granularity)
 
     plugins.apply(SourceMapsPlugin::class)
+    if (perFile) {
+        plugins.apply(WebpackDevelopmentPatchPlugin::class)
+    }
 
     configureStrictMode()
 }

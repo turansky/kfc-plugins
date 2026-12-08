@@ -19,7 +19,7 @@ import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsRootExtension
 import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsRootPlugin
 import org.jetbrains.kotlin.gradle.targets.wasm.npm.WasmNpmExtension
 
-private const val NODE_VERSION = "26.14.0"
+private const val NODE_VERSION = "26.13.1"
 
 private const val YARN = "kotlin.js.yarn"
 
@@ -27,9 +27,6 @@ class LatestToolsPlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
         plugins.apply(LatestNodePlugin::class)
         rootProject.plugins.apply(RootLatestToolsPlugin::class)
-
-        // WA for https://youtrack.jetbrains.com/issue/KT-83171
-        plugins.apply(LatestWebpackPatchPlugin::class)
     }
 }
 
