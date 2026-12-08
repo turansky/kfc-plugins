@@ -58,7 +58,7 @@ internal fun Project.applyKotlinMultiplatformPlugin(
             sourceSets.webMain {
                 dependencies {
                     for (dependency in mode.bundler.dependencies) {
-                        implementation(devNpm(name = dependency.name, version = dependency.version))
+                        npmDev(name = dependency.name, version = dependency.version)
                     }
                 }
             }
