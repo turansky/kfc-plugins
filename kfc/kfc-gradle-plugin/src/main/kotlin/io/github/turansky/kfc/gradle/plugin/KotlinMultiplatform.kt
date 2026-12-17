@@ -39,8 +39,9 @@ internal fun Project.applyKotlinMultiplatformPlugin(
                 configureJsTarget(mode, jsModuleName)
 
                 compilerOptions {
+                    target = "es2020"
+
                     freeCompilerArgs.addAll(
-                        "-Xes-long-as-bigint",
                         "-Xgenerate-polyfills=false",
                         "-Xir-generate-inline-anonymous-functions",
                     )
@@ -58,12 +59,15 @@ internal fun Project.applyKotlinMultiplatformPlugin(
             sourceSets.webMain {
                 dependencies {
                     for (dependency in mode.bundler.dependencies) {
-                        implementation(devNpm(name = dependency.name, version = dependency.version))
+                        npmDev(name = dependency.name, version = dependency.version)
                     }
                 }
             }
         }
     }
+
+    // WA for https://youtrack.jetbrains.com/issue/KT-92360
+    plugins.apply(JsBrowserTestPatchPlugin::class)
 
     when (mode.bundler) {
         Vite -> plugins.apply(ViteApplicationPlugin::class)
@@ -72,8 +76,6 @@ internal fun Project.applyKotlinMultiplatformPlugin(
 
     tasks.configureEach<Kotlin2JsCompile> {
         compilerOptions {
-            target = "es2015"
-
             freeCompilerArgs.addAll(
                 "-Xdont-warn-on-error-suppression",
                 "-Xwarning-level=NOTHING_TO_INLINE:disabled",
