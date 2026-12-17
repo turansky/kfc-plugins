@@ -65,6 +65,9 @@ internal fun Project.applyKotlinMultiplatformPlugin(
         }
     }
 
+    // WA for https://youtrack.jetbrains.com/issue/KT-92360
+    plugins.apply(JsBrowserTestPatchPlugin::class)
+
     when (mode.bundler) {
         Vite -> plugins.apply(ViteApplicationPlugin::class)
         null -> Unit
