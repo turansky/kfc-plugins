@@ -79,4 +79,7 @@ fun NpmVersions.configureVersions() {
 
     // https://www.npmjs.com/package/webpack-dev-server
     webpackDevServer.version = "6.4.1"
+
+    // https://www.npmjs.com/package/mocha
+    mocha.version = "12.0.0-beta-10"
 }
