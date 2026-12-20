@@ -5,6 +5,7 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.named
 import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrLink
 
+// TODO: remove after Kotlin `2.5.10`
 // WA for https://youtrack.jetbrains.com/issue/KT-92360
 internal class JsTestPatchPlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
