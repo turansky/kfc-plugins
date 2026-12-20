@@ -6,7 +6,7 @@ import org.gradle.kotlin.dsl.named
 import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrLink
 
 // WA for https://youtrack.jetbrains.com/issue/KT-92360
-internal class JsBrowserTestPatchPlugin : Plugin<Project> {
+internal class JsTestPatchPlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
         if (!kfcPlatform.js || !property(BooleanProperty("kfc.per.file", true))) return
 
