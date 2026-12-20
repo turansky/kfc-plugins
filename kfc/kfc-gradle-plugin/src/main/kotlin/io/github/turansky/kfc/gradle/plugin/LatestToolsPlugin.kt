@@ -72,13 +72,13 @@ private class RootLatestToolsPlugin : Plugin<Project> {
 
 fun NpmVersions.configureVersions() {
     // https://www.npmjs.com/package/webpack
-    webpack.version = "5.113.0"
+    webpack.version = "5.114.1"
 
     // https://www.npmjs.com/package/webpack-cli
-    webpackCli.version = "7.3.1"
+    webpackCli.version = "7.3.3"
 
     // https://www.npmjs.com/package/webpack-dev-server
-    webpackDevServer.version = "6.1.0"
+    webpackDevServer.version = "6.4.1"
 
     // https://www.npmjs.com/package/mocha
     mocha.version = "12.0.0-beta-10"
