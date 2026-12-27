@@ -49,7 +49,7 @@ class PluginPublishPlugin : Plugin<Project> {
         plugins.withType<MavenPublishPlugin> {
             configure<PublishingExtension> {
                 publications.withType<MavenPublication>().configureEach {
-                    pom.configure(project)
+                    pom.configure(project, releaseMode)
                 }
             }
 

@@ -6,6 +6,7 @@ import org.gradle.kotlin.dsl.assign
 
 internal fun MavenPom.configure(
     project: Project,
+    releaseMode: Boolean,
 ) {
     fun pomProperty(name: String): String =
         project.property("kfc.pom.$name") as String
@@ -22,6 +23,16 @@ internal fun MavenPom.configure(
         license {
             name = "The Apache License, Version 2.0"
             url = "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+    }
+
+    if (releaseMode) {
+        developers {
+            developer {
+                id = pomProperty("developer.id")
+                name = pomProperty("developer.name")
+                email = pomProperty("developer.email")
+            }
         }
     }
 
