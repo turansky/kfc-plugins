@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+
+set -e
+set -o pipefail
+
+./gradlew clean
+./gradlew build
+
+./gradlew preparePublish
+./gradlew kfc-gradle-plugin:publishPlugins
+./gradlew prepareDevelopment
