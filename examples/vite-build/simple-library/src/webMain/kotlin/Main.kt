@@ -1,3 +1,5 @@
+import web.cssom.color.blue
+import web.cssom.pct
 import web.dom.document
 import web.html.HtmlTagName.div
 import web.html.HtmlTagName.span
@@ -6,9 +8,9 @@ fun createView() {
     val container = document.createElement(div)
 
     container.style.apply {
-        width = "100%"
-        height = "100%"
-        backgroundColor = "blue"
+        width = 100.pct
+        height = 100.pct
+        backgroundColor = blue
     }
 
     container.textContent = "Simple App"
